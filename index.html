@@ -422,6 +422,127 @@
     .foot-logo { font-size: .82rem; font-weight: 500; letter-spacing: .15em; }
     footer p { font-size: .7rem; color: var(--ink-lt); }
 
+    /* ══ WAITLIST MODAL ══ */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(40, 32, 26, .45);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center; justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      transition: opacity .25s;
+    }
+    .modal-overlay.open { display: flex; opacity: 1; }
+    .modal {
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 2.6rem 2.4rem 2.2rem;
+      max-width: 440px; width: 100%;
+      box-shadow: 0 30px 80px rgba(60, 40, 20, .25);
+      border: 1px solid var(--line);
+      position: relative;
+      max-height: 90vh; overflow-y: auto;
+      transform: translateY(12px);
+      transition: transform .25s;
+    }
+    .modal-overlay.open .modal { transform: none; }
+    .modal-close {
+      position: absolute; top: 1rem; right: 1rem;
+      width: 32px; height: 32px;
+      background: transparent; border: none; cursor: pointer;
+      font-size: 1.05rem; color: var(--ink-mid);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .15s, color .15s;
+      font-family: inherit;
+    }
+    .modal-close:hover { background: var(--bg2); color: var(--ink); }
+    .modal-eyebrow {
+      display: inline-flex; align-items: center; gap: .6rem;
+      font-size: .67rem; letter-spacing: .22em; color: var(--tea-dk);
+      margin-bottom: .9rem;
+    }
+    .modal-eyebrow::before { content: ''; width: 18px; height: 1px; background: var(--tea); }
+    .modal h3 {
+      font-size: 1.4rem; font-weight: 700; line-height: 1.45;
+      letter-spacing: .01em; color: var(--ink);
+      margin-bottom: .7rem;
+    }
+    .modal-sub {
+      font-size: .82rem; color: var(--ink-mid); line-height: 1.85;
+      margin-bottom: 1.6rem;
+    }
+    .modal form { display: flex; flex-direction: column; gap: 1rem; }
+    .field { display: flex; flex-direction: column; gap: .4rem; }
+    .field label {
+      font-size: .72rem; color: var(--ink-mid); letter-spacing: .06em;
+    }
+    .field label .req { color: var(--tea-dk); margin-left: .15em; }
+    .field input, .field select, .field textarea {
+      font-family: inherit; font-size: .85rem; font-weight: 300;
+      color: var(--ink);
+      background: var(--bg2);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: .68rem .85rem;
+      transition: border-color .15s, background .15s;
+      width: 100%;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--tea);
+      background: var(--bg);
+    }
+    .field textarea { resize: vertical; min-height: 70px; line-height: 1.6; font-weight: 300; }
+    .modal-submit {
+      margin-top: .4rem;
+      padding: .9rem;
+      background: var(--ink); color: var(--bg);
+      border: none; cursor: pointer;
+      border-radius: 100px;
+      font-family: inherit; font-size: .82rem; font-weight: 500;
+      letter-spacing: .12em;
+      transition: background .2s, transform .15s;
+    }
+    .modal-submit:hover:not(:disabled) {
+      background: var(--tea-dk);
+      transform: translateY(-1px);
+    }
+    .modal-submit:disabled { opacity: .55; cursor: wait; }
+    .modal-note {
+      margin-top: .6rem;
+      font-size: .68rem; color: var(--ink-lt);
+      text-align: center; line-height: 1.7;
+    }
+    .modal-success { text-align: center; padding: 1rem 0; }
+    .modal-success-ico {
+      width: 60px; height: 60px;
+      border-radius: 50%; background: var(--bg3);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.4rem;
+      font-size: 1.4rem; color: var(--tea-dk); font-weight: 700;
+    }
+    .modal-success h3 { font-size: 1.3rem; margin-bottom: .9rem; }
+    .modal-success p {
+      font-size: .85rem; color: var(--ink-mid); line-height: 1.95;
+      margin-bottom: 1.6rem;
+    }
+    .modal-error {
+      padding: .7rem .9rem;
+      background: rgba(180, 70, 50, .07);
+      border: 1px solid rgba(180, 70, 50, .2);
+      border-radius: 6px;
+      font-size: .76rem; color: #9c4a35;
+      display: none;
+      line-height: 1.6;
+    }
+    .modal-error.show { display: block; }
+    @media (max-width: 500px) {
+      .modal { padding: 2rem 1.4rem 1.6rem; border-radius: 12px; }
+      .modal h3 { font-size: 1.2rem; }
+    }
+
     /* ══ REVEAL ══ */
     .r { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
     .r.on { opacity: 1; transform: none; }
@@ -463,7 +584,7 @@
   <div class="nav-right">
     <a href="#features" class="nav-link">功能</a>
     <a href="#pricing" class="nav-link">方案</a>
-    <button class="nav-btn" onclick="location.href='#pricing'">免費試用</button>
+    <button class="nav-btn" data-waitlist="nav">免費試用</button>
   </div>
 </nav>
 
@@ -478,7 +599,7 @@
     <h1>設計是你的語言，<br><em>管理是你的態度</em></h1>
     <p class="hero-body">施工進度、追加減記錄、收款狀況——透過一個連結，讓業主隨時掌握，你只需要專心設計。</p>
     <div class="hero-actions">
-      <a href="#pricing" class="btn-primary">免費試用 14 天 <span class="arrow">→</span></a>
+      <a href="#" class="btn-primary" data-waitlist="hero">免費試用 14 天 <span class="arrow">→</span></a>
       <a href="#features" class="btn-text">了解功能</a>
     </div>
     <div class="hero-trust">
@@ -636,7 +757,7 @@
         <li>業主查詢頁面</li>
         <li>Email 客服支援</li>
       </ul>
-      <a href="#" class="pc-cta">免費試用 14 天</a>
+      <a href="#" class="pc-cta" data-waitlist="plan_starter" data-plan="STARTER">免費試用 14 天</a>
     </div>
     <div class="pc hot r">
       <p class="pc-tier">PRO · 專業版</p>
@@ -649,7 +770,7 @@
         <li>自訂公司 Logo</li>
         <li>優先客服支援</li>
       </ul>
-      <a href="#" class="pc-cta">免費試用 14 天</a>
+      <a href="#" class="pc-cta" data-waitlist="plan_pro" data-plan="PRO">免費試用 14 天</a>
     </div>
     <div class="pc r">
       <p class="pc-tier">STUDIO · 工作室版</p>
@@ -662,7 +783,7 @@
         <li>資料匯出（Excel）</li>
         <li>專屬 LINE 群支援</li>
       </ul>
-      <a href="#" class="pc-cta">免費試用 14 天</a>
+      <a href="#" class="pc-cta" data-waitlist="plan_studio" data-plan="STUDIO">免費試用 14 天</a>
     </div>
   </div>
   <p class="pricing-note">所有方案均含 14 天免費試用 · 期間無需信用卡 · 年繳享 8 折優惠</p>
@@ -704,7 +825,7 @@
     <h2 class="r">讓你的每個案子，<br>都值得被好好管理</h2>
     <p class="r">加入台灣室內設計師的選擇。<br>14 天免費試用，不滿意直接取消，沒有任何風險。</p>
     <div class="cta-actions r">
-      <a href="#" class="btn-primary">立即免費試用 <span class="arrow">→</span></a>
+      <a href="#" class="btn-primary" data-waitlist="cta_bottom">立即免費試用 <span class="arrow">→</span></a>
       <a href="#features" class="btn-text">先看功能介紹</a>
     </div>
   </div>
@@ -714,6 +835,54 @@
   <div class="foot-logo">案序制作 · 空間設計管理系統</div>
   <p>© 2025 案序制作. All rights reserved.</p>
 </footer>
+
+<!-- WAITLIST MODAL -->
+<div class="modal-overlay" id="waitlistModal" role="dialog" aria-modal="true" aria-labelledby="waitlistTitle">
+  <div class="modal">
+    <button class="modal-close" id="waitlistClose" aria-label="關閉">✕</button>
+    <div id="waitlistFormWrap">
+      <div class="modal-eyebrow">加入候補名單</div>
+      <h3 id="waitlistTitle">搶先加入<br>14 天免費試用候補</h3>
+      <p class="modal-sub">案序制作正在最後內測中。留下聯絡方式，正式開放試用時第一批通知你，並享首批早鳥優惠。</p>
+      <div class="modal-error" id="waitlistError"></div>
+      <form id="waitlistForm" novalidate>
+        <div class="field">
+          <label for="wlEmail">Email <span class="req">*</span></label>
+          <input id="wlEmail" name="email" type="email" required autocomplete="email" placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label for="wlName">姓名 <span class="req">*</span></label>
+          <input id="wlName" name="name" type="text" required autocomplete="name" placeholder="例如：陳怡君" />
+        </div>
+        <div class="field">
+          <label for="wlStudio">工作室 / 公司名</label>
+          <input id="wlStudio" name="studio" type="text" autocomplete="organization" placeholder="可不填" />
+        </div>
+        <div class="field">
+          <label for="wlPlan">最有興趣的方案</label>
+          <select id="wlPlan" name="plan_interest">
+            <option value="">尚未決定</option>
+            <option value="STARTER">STARTER · 入門版（$1,500/月）</option>
+            <option value="PRO">PRO · 專業版（$1,990/月）</option>
+            <option value="STUDIO">STUDIO · 工作室版（$3,990/月）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="wlNote">想說的話（選填）</label>
+          <textarea id="wlNote" name="note" placeholder="例如：目前接案數量、最在意哪個功能..."></textarea>
+        </div>
+        <button type="submit" class="modal-submit" id="waitlistSubmit">送出登記</button>
+        <p class="modal-note">送出即表示你同意我們以 Email 與你聯繫，不會作其他用途。</p>
+      </form>
+    </div>
+    <div id="waitlistSuccess" class="modal-success" style="display:none;">
+      <div class="modal-success-ico">✓</div>
+      <h3 id="waitlistSuccessTitle">登記完成 · 感謝你！</h3>
+      <p id="waitlistSuccessText">我們已收到你的資訊，正式開放試用時會優先 Email 通知你，並提供早鳥優惠。</p>
+      <button class="modal-submit" id="waitlistDoneBtn" style="background:transparent; border:1px solid var(--ink); color:var(--ink); margin-top:0;">關閉</button>
+    </div>
+  </div>
+</div>
 
 <script>
   const io = new IntersectionObserver((entries) => {
@@ -725,6 +894,125 @@
     });
   }, { threshold: 0.07 });
   document.querySelectorAll('.r').forEach(el => io.observe(el));
+</script>
+
+<script type="module">
+  // ═══════════════════════════════════════════════════════════
+  // SUPABASE 設定 — 拿到 URL 與 ANON KEY 後請貼到下方兩行
+  // ═══════════════════════════════════════════════════════════
+  const SUPABASE_URL      = 'https://jcqgdehhjgljmiwmymzc.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpjcWdkZWhoamdsam1pd215bXpjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc1OTc5NjMsImV4cCI6MjA5MzE3Mzk2M30.sKzeJZHeluCpZ1AXLD76wHehZrk652nluNWB298T45A';
+  // ═══════════════════════════════════════════════════════════
+
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+  const isConfigured = !SUPABASE_URL.startsWith('YOUR_') && !SUPABASE_ANON_KEY.startsWith('YOUR_');
+  const supabase = isConfigured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+  const overlay     = document.getElementById('waitlistModal');
+  const closeBtn    = document.getElementById('waitlistClose');
+  const form        = document.getElementById('waitlistForm');
+  const formWrap    = document.getElementById('waitlistFormWrap');
+  const successWrap = document.getElementById('waitlistSuccess');
+  const doneBtn     = document.getElementById('waitlistDoneBtn');
+  const submitBtn   = document.getElementById('waitlistSubmit');
+  const errorBox    = document.getElementById('waitlistError');
+  const planSel     = document.getElementById('wlPlan');
+  const successTitle = document.getElementById('waitlistSuccessTitle');
+  const successText  = document.getElementById('waitlistSuccessText');
+
+  function openModal(prefillPlan, source) {
+    if (prefillPlan && planSel) planSel.value = prefillPlan;
+    overlay.dataset.source = source || 'unknown';
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => document.getElementById('wlEmail')?.focus(), 200);
+  }
+  function closeModal() {
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+    setTimeout(() => {
+      formWrap.style.display = '';
+      successWrap.style.display = 'none';
+      successTitle.textContent = '登記完成 · 感謝你！';
+      successText.textContent  = '我們已收到你的資訊，正式開放試用時會優先 Email 通知你，並提供早鳥優惠。';
+      form.reset();
+      errorBox.classList.remove('show');
+      submitBtn.disabled = false;
+      submitBtn.textContent = '送出登記';
+    }, 250);
+  }
+
+  closeBtn.addEventListener('click', closeModal);
+  doneBtn.addEventListener('click', closeModal);
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
+  });
+
+  document.querySelectorAll('[data-waitlist]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      openModal(el.dataset.plan || '', el.dataset.waitlist);
+    });
+  });
+
+  function showError(msg) {
+    errorBox.textContent = msg;
+    errorBox.classList.add('show');
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorBox.classList.remove('show');
+
+    const fd = new FormData(form);
+    const email = (fd.get('email') || '').toString().trim().toLowerCase();
+    const name  = (fd.get('name')  || '').toString().trim();
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showError('請輸入有效的 Email');
+      return;
+    }
+    if (!name) { showError('請輸入姓名'); return; }
+
+    if (!isConfigured) {
+      showError('資料庫尚未設定 — 請在 index.html 頂端的 SUPABASE_URL / SUPABASE_ANON_KEY 貼上你的金鑰');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = '送出中...';
+
+    const payload = {
+      email,
+      name,
+      studio: (fd.get('studio') || '').toString().trim() || null,
+      plan_interest: (fd.get('plan_interest') || '').toString() || null,
+      note: (fd.get('note') || '').toString().trim() || null,
+      source: overlay.dataset.source || 'unknown',
+      user_agent: navigator.userAgent,
+      referrer: document.referrer || null,
+    };
+
+    const { error } = await supabase.from('waitlist').insert(payload);
+
+    if (error) {
+      if (error.code === '23505') {
+        formWrap.style.display = 'none';
+        successWrap.style.display = '';
+        successTitle.textContent = '你已經登記過囉';
+        successText.textContent  = '紀錄裡已經有這個 Email，正式開放試用時會優先通知你。';
+      } else {
+        showError('送出失敗：' + (error.message || '未知錯誤') + '，請稍後再試');
+        submitBtn.disabled = false;
+        submitBtn.textContent = '送出登記';
+      }
+      return;
+    }
+
+    formWrap.style.display = 'none';
+    successWrap.style.display = '';
+  });
 </script>
 </body>
 </html>
